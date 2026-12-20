@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "dev:ssr": "tsx watch server.tsx",
-    "build": "vite build --config vite.singlefile.config.ts && node scripts/build-utils.mjs copy-offline && vite build && npm run build:server",
+    "build": "vite build --config vite.singlefile.config.ts && node scripts/build-utils.mjs copy-offline && vite build && npm run prerender && npm run build:server",
+    "prerender": "tsx scripts/prerender.tsx",
     "build:client": "vite build --config vite.singlefile.config.ts && node scripts/build-utils.mjs copy-offline && vite build",
     "build:server": "esbuild server.tsx --bundle --platform=node --outfile=server.js --loader:.tsx=tsx --external:express --external:dotenv --target=node18 --format=esm",
     "build:singlefile": "vite build --config vite.singlefile.config.ts && node scripts/build-utils.mjs copy-offline",

@@ -7,7 +7,9 @@ import {
   WrapText,
   Hash,
   Eye,
-  Check
+  Check,
+  FileCode,
+  GitCompare
 } from 'lucide-react';
 import { DiffOptions, DiffGranularity, DiffViewMode, ThemeMode } from '../types';
 
@@ -19,6 +21,8 @@ interface DiffOptionsBarProps {
   setGranularity: (g: DiffGranularity) => void;
   options: DiffOptions;
   setOptions: React.Dispatch<React.SetStateAction<DiffOptions>>;
+  isEditing: boolean;
+  setIsEditing: (editing: boolean) => void;
 }
 
 export const DiffOptionsBar: React.FC<DiffOptionsBarProps> = ({
@@ -29,6 +33,8 @@ export const DiffOptionsBar: React.FC<DiffOptionsBarProps> = ({
   setGranularity,
   options,
   setOptions,
+  isEditing,
+  setIsEditing,
 }) => {
   const isDark = theme === 'dark';
 
@@ -44,8 +50,42 @@ export const DiffOptionsBar: React.FC<DiffOptionsBarProps> = ({
           : 'bg-white border-slate-200 text-slate-700'
       }`}
     >
-      {/* Left group: View Modes & Granularity */}
+      {/* Left group: Edit/Diff switch + View Modes & Granularity */}
       <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+        {/* Edit Inputs / Diff View — desktop (mobile keeps its copy in the header) */}
+        <div
+          className={`hidden md:flex items-center p-1 rounded-lg border ${
+            isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+          }`}
+        >
+          <button
+            onClick={() => setIsEditing(true)}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all font-medium ${
+              isEditing
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : isDark
+                ? 'text-slate-400 hover:text-slate-200'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <FileCode className="w-3.5 h-3.5" />
+            <span>Edit Inputs</span>
+          </button>
+          <button
+            onClick={() => setIsEditing(false)}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all font-medium ${
+              !isEditing
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : isDark
+                ? 'text-slate-400 hover:text-slate-200'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <GitCompare className="w-3.5 h-3.5" />
+            <span>Diff View</span>
+          </button>
+        </div>
+
         {/* View Mode Segmented Control */}
         <div
           className={`flex items-center p-1 rounded-lg border ${

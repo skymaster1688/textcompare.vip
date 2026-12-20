@@ -5,7 +5,6 @@ import {
   Trash2,
   Download,
   HelpCircle,
-  FileCode,
   Sparkles,
   Sun,
   Moon
@@ -49,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
         color: 'var(--a7s-ink)',
       }}
     >
-      <div className="w-full flex flex-col md:flex-row items-center justify-between gap-2.5">
+      <div className="w-full flex flex-col md:flex-row md:flex-nowrap items-center justify-between gap-2 md:gap-3">
         {/* Brand logo & title */}
         <div className="flex items-center justify-between w-full md:w-auto gap-3">
           <div className="flex items-center gap-2.5">
@@ -142,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
                   if (found) onSelectPreset(found);
                 }}
                 defaultValue=""
-                className="bg-transparent text-slate-800 dark:text-slate-100 font-medium focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent text-slate-800 dark:text-slate-100 font-medium focus:outline-none cursor-pointer pr-1 max-w-[170px] sm:max-w-[210px] truncate"
               >
                 <option value="" disabled className={isDark ? 'bg-slate-800' : 'bg-white'}>
                   Load Preset...
@@ -160,35 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Mode Switcher on Desktop */}
-          <div
-            className={`hidden md:flex items-center p-1 rounded-lg border ${
-              isDark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-200'
-            }`}
-          >
-            <button
-              onClick={() => setIsEditing(true)}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5 ${
-                isEditing
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-              }`}
-            >
-              <FileCode className="w-3.5 h-3.5" />
-              Edit Inputs
-            </button>
-            <button
-              onClick={() => setIsEditing(false)}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1.5 ${
-                !isEditing
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-              }`}
-            >
-              <GitCompare className="w-3.5 h-3.5" />
-              Diff View
-            </button>
-          </div>
+          {/* Desktop mode switcher lives in the options bar, next to the tool. */}
         </div>
 
         {/* Desktop Theme Toggle & Actions */}

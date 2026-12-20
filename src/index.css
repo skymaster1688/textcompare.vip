@@ -153,8 +153,8 @@
 
   .a7s-hero-title {
     font-family: var(--a7s-serif);
-    font-size: clamp(30px, 4.2vw, 46px);
-    line-height: 1.12;
+    font-size: clamp(28px, 3.2vw, 38px);
+    line-height: 1.15;
     letter-spacing: -0.025em;
   }
 

@@ -30,12 +30,19 @@ const isBrowser = typeof window !== 'undefined';
 
 export default function App() {
   // Theme State with LocalStorage Persistence (SSR-safe)
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (!isBrowser) return 'light';
+  // SSR/hydration-safe: always start from the prerendered light markup,
+  // then restore the user's preference after hydration to avoid a mismatch.
+  const [theme, setTheme] = useState<ThemeMode>('light');
+
+  useEffect(() => {
+    if (!isBrowser) return;
     const saved = localStorage.getItem('text_compare_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+    if (saved === 'dark' || saved === 'light') {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -291,6 +298,8 @@ export default function App() {
           setGranularity={setGranularity}
           options={options}
           setOptions={setOptions}
+          isEditing={isEditing}
+          setIsEditing={setIsEditing}
         />
 
         {/* Main Diff / Editor Workspace */}
