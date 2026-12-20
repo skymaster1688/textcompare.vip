@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+dist-singlefile/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Generated build artifacts (regenerate with `npm run build`)
+server.js
+public/TextCompare-Offline.html
+
+# Local agent workspace / empty scaffold dirs
+.workbuddy/
+-p/

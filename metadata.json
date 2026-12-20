@@ -1,0 +1,6 @@
+{
+  "name": "Text Compare",
+  "description": "Powerful side-by-side and inline text comparison tool supporting line, word, character diffs, synchronized scrolling, and format utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

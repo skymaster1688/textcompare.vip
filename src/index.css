@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* Tailwind v4: make `dark:` follow the app's .dark class (set by App.tsx) instead of OS preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   A7s Editorial Design System — 30-token compatibility layer
+   Track A: Warm Rice Paper (#FAF8F3) & Vermilion Seal (#8F2429)
+            / Obsidian Inkstone (#141311)
+   Applied to this product (Track B) as its own brand identity.
+   ============================================================ */
+:root {
+  /* Core application tokens (light) */
+  --a7s-paper: #FAF8F3;
+  --a7s-vellum: #F2EFE7;
+  --a7s-surface: #FFFDF9;
+  --a7s-ink: #1D1C1A;
+  --a7s-ink-muted: #5C5852;
+  --a7s-ink-hover: #35332F;
+  --a7s-on-ink: #FAF8F3;
+  --a7s-seal: #8F2429;
+  --a7s-seal-text: #8F2429;
+  --a7s-seal-soft: rgba(143, 36, 41, 0.07);
+  --a7s-hairline: rgba(29, 28, 26, 0.11);
+  --a7s-hairline-strong: rgba(29, 28, 26, 0.24);
+  --a7s-wash: rgba(29, 28, 26, 0.05);
+  --a7s-corner: 12px;
+  --a7s-corner-lg: 18px;
+  --a7s-shadow: 0 10px 30px rgba(29, 28, 26, 0.05), 0 1px 3px rgba(29, 28, 26, 0.04);
+  --a7s-shadow-sm: 0 2px 10px rgba(29, 28, 26, 0.04), 0 1px 2px rgba(29, 28, 26, 0.03);
+  --a7s-serif: Newsreader, "Songti SC", "STSong", "Noto Serif SC", "Hiragino Mincho ProN", Georgia, serif;
+  --a7s-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+  --a7s-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Marketing extension tokens (light) */
+  --a7s-copy: #4A4843;
+  --a7s-dim: #635F57;
+  --a7s-rule: #DDD8CC;
+  --a7s-seal-line: color-mix(in srgb, var(--a7s-seal) 38%, transparent);
+  --a7s-pad: clamp(20px, 6vw, 108px);
+  --a7s-wrap: 1220px;
+  --a7s-card-r: 16px;
+  --a7s-pill-r: 999px;
+}
+
+.dark {
+  --a7s-paper: #141311;
+  --a7s-vellum: #1D1B18;
+  --a7s-surface: #23211D;
+  --a7s-ink: #F2EFE9;
+  --a7s-ink-muted: #A9A298;
+  --a7s-ink-hover: #DCD7CE;
+  --a7s-on-ink: #141311;
+  --a7s-seal: #C94A4E;
+  --a7s-seal-text: #E3787B;
+  --a7s-seal-soft: rgba(201, 74, 78, 0.14);
+  --a7s-hairline: rgba(242, 239, 233, 0.12);
+  --a7s-hairline-strong: rgba(242, 239, 233, 0.28);
+  --a7s-wash: rgba(242, 239, 233, 0.07);
+  --a7s-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --a7s-shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.28);
+
+  --a7s-copy: #C9C4BA;
+  --a7s-dim: #A8A298;
+  --a7s-rule: #34312C;
+  --a7s-seal-line: color-mix(in srgb, var(--a7s-seal-text) 48%, transparent);
+}
+
+/* Remap Tailwind slate (neutral) + indigo (brand) onto the editorial palette.
+   Semantic status colors (emerald/rose/amber/teal) stay independent of brand hue. */
+@theme {
+  --color-slate-50: #FAF8F3;
+  --color-slate-100: #F2EFE7;
+  --color-slate-200: #DDD8CC;
+  --color-slate-300: #C9C4BA;
+  --color-slate-400: #9A958B;
+  --color-slate-500: #5C5852;
+  --color-slate-600: #4A4843;
+  --color-slate-700: #35332F;
+  --color-slate-800: #23211D;
+  --color-slate-900: #1D1B18;
+  --color-slate-950: #141311;
+
+  --color-indigo-50: #FDF3F3;
+  --color-indigo-100: #FBE9E9;
+  --color-indigo-200: #F2CACA;
+  --color-indigo-300: #E3A2A2;
+  --color-indigo-400: #C45559;
+  --color-indigo-500: #A5363A;
+  --color-indigo-600: #8F2429;
+  --color-indigo-700: #7A1E22;
+  --color-indigo-800: #5E181B;
+  --color-indigo-900: #451215;
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+  --font-serif: Newsreader, "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ============================================================
+   Editorial base layer
+   ============================================================ */
+@layer base {
+  html {
+    font-family: var(--a7s-sans);
+    background: var(--a7s-paper);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--a7s-ink);
+    background: var(--a7s-paper);
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--a7s-serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--a7s-seal-soft);
+    color: var(--a7s-seal-text);
+  }
+
+  /* Frosted sticky top bar */
+  .editorial-bar {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Editorial utilities */
+@layer utilities {
+  .a7s-seal-mark {
+    background: var(--a7s-seal);
+    color: var(--a7s-on-ink);
+    box-shadow: inset 0 0 0 1px var(--a7s-hairline);
+  }
+
+  .a7s-rule-top {
+    border-top: 1px solid var(--a7s-rule);
+  }
+
+  .a7s-serif {
+    font-family: var(--a7s-serif);
+  }
+
+  .a7s-hero-title {
+    font-family: var(--a7s-serif);
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .a7s-hairline-frame {
+    border: 1px solid var(--a7s-hairline);
+    background: var(--a7s-surface);
+    box-shadow: var(--a7s-shadow-sm);
+  }
+
+  .a7s-num {
+    font-family: var(--a7s-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
