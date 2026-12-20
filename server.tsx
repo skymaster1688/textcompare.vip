@@ -12,7 +12,6 @@ const PORT = process.env.PORT || 3000;
 const SEO_CONFIG = {
   title: 'Text Compare PRO - 在线文本比较工具 | 代码对比 Diff 工具',
   description: '免费的在线文本比较工具，支持并排对比和统一视图两种模式。可精确到行、词、字符级的差异高亮显示。支持 JSON 格式化、代码排序、导出 Patch 文件，100% 浏览器端处理，数据绝对安全。',
-  keywords: '文本比较,文本对比,在线diff,diff工具,代码对比,json比较,文件对比,patch生成,compare text,diff checker,online diff',
   ogTitle: 'Text Compare PRO - 在线文本比较与代码 Diff 工具',
   ogDescription: '快速比较两段文本或代码的差异，支持多种视图模式，免费无广告。',
   ogImage: 'https://ai.google.dev/static/site-assets/images/share-ais-513315318.png',
@@ -49,7 +48,6 @@ const JSON_LD = {
 const SEO_META = `
     <title>${SEO_CONFIG.title}</title>
     <meta name="description" content="${SEO_CONFIG.description}" />
-    <meta name="keywords" content="${SEO_CONFIG.keywords}" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Text Compare PRO" />
 
